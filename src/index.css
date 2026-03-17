@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --bg: #0a0a0f;
+  --bg-card: #12121a;
+  --bg-elevated: #1a1a26;
+  --bg-input: #16161f;
+  --border: rgba(255,255,255,0.07);
+  --border-light: rgba(255,255,255,0.04);
+  --text: #e8e8ec;
+  --text-muted: #888;
+  --text-dim: #555;
+  --accent: #c9a86c;
+  --accent-light: #e2c98f;
+}
+
+html { scroll-behavior: smooth; }
+
+body { margin: 0; color: var(--text); background: var(--bg); line-height: 1.6; overflow-x: hidden; }
+
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font-family: inherit; }
+input, select, textarea { font-family: inherit; }
+::selection { background: var(--accent); color: #111; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+main > * { animation: fadeIn 0.3s ease; }

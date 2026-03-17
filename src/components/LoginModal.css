@@ -1,0 +1,63 @@
+.login-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(6px); z-index: 300; }
+/* Centering wrapper — keeps modal centered without CSS transform conflicts with framer-motion */
+.login-modal-wrap { position: fixed; inset: 0; z-index: 301; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.login-modal { position: relative; pointer-events: auto; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 20px; padding: 40px 36px; width: min(440px, calc(100vw - 32px)); box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04); }
+.login-modal__close { position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #888; cursor: pointer; transition: all 0.2s; }
+.login-modal__close:hover { background: rgba(255,255,255,0.1); color: #fff; }
+.login-modal__brand { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.18em; color: var(--accent); display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
+.login-modal__brand-icon { font-size: 1rem; }
+.login-modal h2 { font-size: 1.6rem; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.login-modal__sub { color: #888; font-size: 0.88rem; margin-bottom: 24px; }
+.login-modal__error { background: rgba(231,76,60,0.12); border: 1px solid rgba(231,76,60,0.25); border-radius: 10px; padding: 12px 16px; color: #ff6b5b; font-size: 0.85rem; margin-bottom: 20px; }
+.login-modal__form { display: flex; flex-direction: column; gap: 18px; }
+.login-modal__field { display: flex; flex-direction: column; gap: 8px; }
+.login-modal__field label { font-size: 0.82rem; font-weight: 500; color: #aaa; letter-spacing: 0.02em; }
+.login-modal__input-wrap { position: relative; display: flex; align-items: center; }
+.login-modal__input-icon { position: absolute; left: 14px; color: #666; pointer-events: none; }
+.login-modal__input-wrap input { width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 13px 14px 13px 40px; color: var(--text); font-size: 0.92rem; transition: border-color 0.2s, box-shadow 0.2s; outline: none; }
+.login-modal__input-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(201,168,108,0.12); }
+.login-modal__input-wrap input::placeholder { color: #444; }
+.login-modal__toggle-pass { position: absolute; right: 12px; background: none; border: none; color: #666; cursor: pointer; padding: 4px; display: flex; align-items: center; transition: color 0.2s; }
+.login-modal__toggle-pass:hover { color: #aaa; }
+.login-modal__submit { margin-top: 6px; width: 100%; background: linear-gradient(135deg, var(--accent) 0%, #b8904a 100%); border: none; border-radius: 12px; padding: 14px; color: #111; font-size: 0.95rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; letter-spacing: 0.02em; }
+.login-modal__submit:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(201,168,108,0.3); }
+.login-modal__submit:disabled { opacity: 0.6; cursor: not-allowed; }
+.login-modal__spinner { width: 18px; height: 18px; border: 2px solid rgba(0,0,0,0.2); border-top-color: #111; border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.login-modal__divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; }
+.login-modal__divider::before, .login-modal__divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.login-modal__divider span { color: #555; font-size: 0.8rem; }
+.login-modal__demo-btn { width: 100%; background: rgba(201,168,108,0.08); border: 1px solid rgba(201,168,108,0.2); border-radius: 12px; padding: 12px; color: var(--accent); font-size: 0.88rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; }
+.login-modal__demo-btn:hover { background: rgba(201,168,108,0.14); border-color: rgba(201,168,108,0.35); }
+.login-modal__note { text-align: center; font-size: 0.76rem; color: #555; margin-top: 18px; line-height: 1.5; }
+.login-modal__note strong { color: #888; }
+
+.login-modal__close { position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #888; cursor: pointer; transition: all 0.2s; }
+.login-modal__close:hover { background: rgba(255,255,255,0.1); color: #fff; }
+.login-modal__brand { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.18em; color: var(--accent); display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
+.login-modal__brand-icon { font-size: 1rem; }
+.login-modal h2 { font-size: 1.6rem; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.login-modal__sub { color: #888; font-size: 0.88rem; margin-bottom: 24px; }
+.login-modal__error { background: rgba(231,76,60,0.12); border: 1px solid rgba(231,76,60,0.25); border-radius: 10px; padding: 12px 16px; color: #ff6b5b; font-size: 0.85rem; margin-bottom: 20px; }
+.login-modal__form { display: flex; flex-direction: column; gap: 18px; }
+.login-modal__field { display: flex; flex-direction: column; gap: 8px; }
+.login-modal__field label { font-size: 0.82rem; font-weight: 500; color: #aaa; letter-spacing: 0.02em; }
+.login-modal__input-wrap { position: relative; display: flex; align-items: center; }
+.login-modal__input-icon { position: absolute; left: 14px; color: #666; pointer-events: none; }
+.login-modal__input-wrap input { width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 13px 14px 13px 40px; color: var(--text); font-size: 0.92rem; transition: border-color 0.2s, box-shadow 0.2s; outline: none; }
+.login-modal__input-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(201,168,108,0.12); }
+.login-modal__input-wrap input::placeholder { color: #444; }
+.login-modal__toggle-pass { position: absolute; right: 12px; background: none; border: none; color: #666; cursor: pointer; padding: 4px; display: flex; align-items: center; transition: color 0.2s; }
+.login-modal__toggle-pass:hover { color: #aaa; }
+.login-modal__submit { margin-top: 6px; width: 100%; background: linear-gradient(135deg, var(--accent) 0%, #b8904a 100%); border: none; border-radius: 12px; padding: 14px; color: #111; font-size: 0.95rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; letter-spacing: 0.02em; }
+.login-modal__submit:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(201,168,108,0.3); }
+.login-modal__submit:disabled { opacity: 0.6; cursor: not-allowed; }
+.login-modal__spinner { width: 18px; height: 18px; border: 2px solid rgba(0,0,0,0.2); border-top-color: #111; border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.login-modal__divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; }
+.login-modal__divider::before, .login-modal__divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.login-modal__divider span { color: #555; font-size: 0.8rem; }
+.login-modal__demo-btn { width: 100%; background: rgba(201,168,108,0.08); border: 1px solid rgba(201,168,108,0.2); border-radius: 12px; padding: 12px; color: var(--accent); font-size: 0.88rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; }
+.login-modal__demo-btn:hover { background: rgba(201,168,108,0.14); border-color: rgba(201,168,108,0.35); }
+.login-modal__note { text-align: center; font-size: 0.76rem; color: #555; margin-top: 18px; line-height: 1.5; }
+.login-modal__note strong { color: #888; }
