@@ -11,12 +11,24 @@ export default function ProductDetail() {
   const { id } = useParams();
   const product = products.find((p) => p.id === Number(id));
   const { addItem } = useCart();
-  const [selectedImage, setSelectedImage] = useState(0);
   const [selectedColor, setSelectedColor] = useState(product?.colors?.[0] || null);
+  const [selectedImage, setSelectedImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState("description");
 
   if (!product) return <div className="pdp__not-found"><h2>Product not found</h2><Link to="/shop">Back to Shop</Link></div>;
+
+  const handleColorChange = (color) => {
+    setSelectedColor(color);
+    if (product.colorImages && product.colorImages[color]) {
+      const colorImageIndex = product.images.indexOf(product.colorImages[color]);
+      if (colorImageIndex !== -1) {
+        setSelectedImage(colorImageIndex);
+      }
+    }
+  };
+
+  const currentImage = product.colorImages && selectedColor ? (product.colorImages[selectedColor] || product.images[selectedImage]) : product.images[selectedImage];
 
   const related = products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4);
 
@@ -26,7 +38,7 @@ export default function ProductDetail() {
       <div className="pdp__inner">
         <motion.div className="pdp__gallery" initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>
           <div className="pdp__main-image">
-            <img src={product.images[selectedImage]} alt={product.name} />
+            <img src={currentImage} alt={product.name} />
             {product.badge && <span className={`product-card__badge product-card__badge--${product.badge.toLowerCase().replace(" ", "-")}`}>{product.badge}</span>}
           </div>
           {product.images.length > 1 && <div className="pdp__thumbnails">{product.images.map((img, i) => <button key={i} className={`pdp__thumb ${selectedImage === i ? "pdp__thumb--active" : ""}`} onClick={() => setSelectedImage(i)}><img src={img} alt="" /></button>)}</div>}
@@ -40,7 +52,7 @@ export default function ProductDetail() {
             {product.originalPrice && <><span className="pdp__original-price">{formatPrice(product.originalPrice)}</span><span className="pdp__discount">{Math.round((1 - product.price / product.originalPrice) * 100)}% OFF</span></>}
           </div>
           <p className="pdp__description">{product.description}</p>
-          {product.colors.length > 0 && <div className="pdp__option"><h4>Color: <span>{selectedColor}</span></h4><div className="pdp__color-options">{product.colors.map((color) => <button key={color} className={`pdp__color-btn ${selectedColor === color ? "pdp__color-btn--active" : ""}`} onClick={() => setSelectedColor(color)}>{color}</button>)}</div></div>}
+          {product.colors.length > 0 && <div className="pdp__option"><h4>Color: <span>{selectedColor}</span></h4><div className="pdp__color-options">{product.colors.map((color) => <button key={color} className={`pdp__color-btn ${selectedColor === color ? "pdp__color-btn--active" : ""}`} onClick={() => handleColorChange(color)}>{color}</button>)}</div></div>}
           <div className="pdp__actions">
             <div className="pdp__qty"><button onClick={() => setQuantity(Math.max(1, quantity - 1))}><Minus size={16} /></button><span>{quantity}</span><button onClick={() => setQuantity(quantity + 1)}><Plus size={16} /></button></div>
             <button className="pdp__add-btn" onClick={() => addItem(product, quantity, selectedColor)}><ShoppingBag size={18} /> Add to Cart &mdash; {formatPrice(product.price * quantity)}</button>

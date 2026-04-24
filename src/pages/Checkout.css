@@ -419,21 +419,132 @@
     padding: 0 16px 48px;
   }
 
+  .checkout__header {
+    padding: 32px 0 28px;
+  }
+
+  .checkout__header h1 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
   .checkout__inner {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
   }
 
   .checkout__summary {
     position: static;
     order: -1;
+    padding: 20px;
+    border-radius: 16px;
   }
 
   .checkout__steps {
-    gap: 24px;
+    gap: 16px;
   }
 
   .checkout__step span {
     display: none;
+  }
+
+  .checkout__step-num {
+    width: 28px;
+    height: 28px;
+    font-size: 0.78rem;
+  }
+
+  .checkout__section h2 {
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+  }
+
+  .checkout__row {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout__field input {
+    padding: 12px 14px;
+    font-size: 0.88rem;
+  }
+
+  .checkout__form-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .checkout__back-btn {
+    padding: 14px 20px;
+    order: 1;
+    width: 100%;
+    text-align: center;
+  }
+
+  .checkout__next-btn {
+    padding: 14px 24px;
+    font-size: 0.88rem;
+  }
+
+  .checkout__summary h3 {
+    font-size: 0.95rem;
+  }
+
+  .checkout__summary-item-info h4 {
+    font-size: 0.8rem;
+  }
+
+  .checkout__summary-row {
+    font-size: 0.82rem;
+  }
+
+  .checkout__summary-row--total {
+    font-size: 1rem;
+  }
+
+  .checkout__review-item {
+    padding: 12px;
+  }
+
+  .checkout__review-item img {
+    width: 50px;
+    height: 60px;
+  }
+
+  .checkout__review-item h4 {
+    font-size: 0.82rem;
+  }
+
+  .checkout__success h1 {
+    font-size: 1.5rem;
+  }
+
+  .checkout__success-icon {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+@media (max-width: 480px) {
+  .checkout__header h1 {
+    font-size: 1.3rem;
+  }
+
+  .checkout__summary {
+    padding: 16px;
+  }
+
+  .checkout__summary-item-img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .checkout__field label {
+    font-size: 0.75rem;
+  }
+
+  .checkout__field input {
+    padding: 11px 12px;
+    font-size: 0.85rem;
+    border-radius: 8px;
   }
 }

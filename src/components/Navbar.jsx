@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ShoppingBag, Search, Menu, X, User, Heart, LogOut } from "lucide-react";
 import { useCart } from "../context/CartContext";
@@ -13,6 +13,7 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const searchInputRef = useRef(null);
+  const prevLocationRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -22,7 +23,13 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => { setMobileOpen(false); }, [location]);
+  // Close mobile menu on location change using useLayoutEffect to avoid cascading renders
+  useLayoutEffect(() => {
+    if (prevLocationRef.current && prevLocationRef.current !== location.pathname + location.search) {
+      setMobileOpen(false);
+    }
+    prevLocationRef.current = location.pathname + location.search;
+  }, [location]);
 
   useEffect(() => {
     if (searchOpen && searchInputRef.current) {
@@ -129,7 +136,7 @@ export default function Navbar() {
               </form>
             ) : (
               <button className="navbar__action" aria-label="Search" onClick={() => setSearchOpen(true)}>
-                <Search size={19} />
+                <Search size={19} /> 
               </button>
             )}
 

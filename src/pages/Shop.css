@@ -30,12 +30,44 @@
 .shop__empty { text-align: center; padding: 80px 20px; }
 .shop__empty h3 { font-size: 1.2rem; color: #ddd; margin-bottom: 8px; }
 .shop__empty p { color: #666; }
-@media (max-width: 1024px) { .product-grid--3 { grid-template-columns: repeat(2,1fr); } }
+/* RESPONSIVE - TABLET */
+@media (max-width: 1024px) { 
+  .product-grid--3 { grid-template-columns: repeat(2,1fr); } 
+  .shop__inner { gap: 32px; }
+  .shop__sidebar { width: 220px; }
+}
+
+/* RESPONSIVE - MOBILE */
 @media (max-width: 768px) {
-  .shop__inner { grid-template-columns: 1fr; padding: 24px 16px 60px; }
-  .shop__sidebar { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg); z-index: 500; padding: 28px 24px; overflow-y: auto; transform: translateX(-100%); transition: transform 0.3s ease; }
+  .shop__hero { padding: 48px 16px 40px; }
+  .shop__hero h1 { font-size: 1.6rem; }
+  .shop__hero p { font-size: 0.92rem; }
+  .shop__inner { grid-template-columns: 1fr; padding: 20px 16px 48px; }
+  .shop__sidebar { 
+    position: fixed; 
+    top: 0; left: 0; right: 0; bottom: 0; 
+    background: var(--bg); 
+    z-index: 500; 
+    padding: 24px 20px; 
+    overflow-y: auto; 
+    transform: translateX(-100%); 
+    transition: transform 0.3s ease; 
+    width: 100%;
+  }
   .shop__sidebar--open { transform: translateX(0); }
   .shop__sidebar-close { display: block; }
   .shop__filter-toggle { display: flex; }
+  .shop__toolbar { flex-wrap: wrap; gap: 12px; padding-bottom: 16px; margin-bottom: 20px; }
+  .shop__result-count { font-size: 0.82rem; flex: 1 1 100%; order: -1; }
+  .shop__sort select { padding: 8px 32px 8px 12px; font-size: 0.82rem; }
+  .filter-chip { padding: 7px 14px; font-size: 0.78rem; }
+  .product-grid--3 { grid-template-columns: repeat(2,1fr); gap: 12px; }
 }
-@media (max-width: 640px) { .product-grid--3 { grid-template-columns: repeat(2,1fr); gap: 12px; } }
+
+/* RESPONSIVE - SMALL MOBILE */
+@media (max-width: 480px) { 
+  .shop__hero { padding: 36px 16px 32px; }
+  .shop__hero h1 { font-size: 1.4rem; }
+  .product-grid--3 { gap: 10px; } 
+  .filter-chip { padding: 6px 12px; font-size: 0.75rem; }
+}

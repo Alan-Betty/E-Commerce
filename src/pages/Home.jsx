@@ -16,16 +16,16 @@ const perks = [
 ];
 
 const testimonials = [
-  { name: "Priya S.", text: "The quality of the Kashmiri shawl is unmatched. Every stitch tells a story. LUXE is now my go-to for thoughtful gifts.", rating: 5, avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" },
-  { name: "Arjun K.", text: "Fast shipping to Bangalore, gorgeous packaging, and the Anarkali suit is absolutely stunning. Paisa vasool!", rating: 5, avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" },
-  { name: "Meera R.", text: "I love that they support Indian artisans. The block-print shirt is heavenly comfortable and gets compliments everywhere I go.", rating: 5, avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" },
+  { name: "Priya S.", text: "The quality of the Kashmiri shawl is unmatched. Every stitch tells a story. LUXE is now my go-to for thoughtful gifts.", rating: 5 },
+  { name: "Arjun K.", text: "Fast shipping to Bangalore, gorgeous packaging, and the Anarkali suit is absolutely stunning. Paisa vasool!", rating: 5 },
+  { name: "Meera R.", text: "I love that they support Indian artisans. The block-print shirt is heavenly comfortable and gets compliments everywhere I go.", rating: 5 },
 ];
 
 export default function Home() {
   return (
     <div className="home">
       <section className="hero">
-        <div className="hero__bg"><img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1400&q=80" alt="Hero" /><div className="hero__overlay" /></div>
+        <div className="hero__bg"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1400&q=80" alt="Hero" /><div className="hero__overlay" /></div>
         <motion.div className="hero__content" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: "easeOut" }}>
           <span className="hero__label">Festive Collection 2026</span>
           <h1>Discover India's<br /><span>Finest Fashion</span></h1>
@@ -76,7 +76,7 @@ export default function Home() {
       </section>
 
       <section className="promo-banner">
-        <div className="promo-banner__bg"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1400&q=80" alt="Promotion" /><div className="promo-banner__overlay" /></div>
+        <div className="promo-banner__bg"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1400&q=80" alt="Promotion" /><div className="promo-banner__overlay" /></div>
         <motion.div className="promo-banner__content" initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
           <span className="promo-banner__label">Limited Time</span>
           <h2>Up to 40% Off Festive Essentials</h2>
@@ -103,7 +103,7 @@ export default function Home() {
               <motion.div key={t.name} className="testimonial" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.12 }}>
                 <div className="testimonial__stars">{[...Array(t.rating)].map((_, j) => <Star key={j} size={15} fill="#e2b97f" stroke="#e2b97f" />)}</div>
                 <p>"{t.text}"</p>
-                <div className="testimonial__author"><img src={t.avatar} alt={t.name} /><span>{t.name}</span></div>
+                <div className="testimonial__author"><span>{t.name}</span></div>
               </motion.div>
             ))}
           </div>
