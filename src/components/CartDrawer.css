@@ -2,7 +2,7 @@
 .cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px,92vw); background: var(--bg-card); z-index: 999; display: flex; flex-direction: column; box-shadow: -10px 0 60px rgba(0,0,0,0.4); border-left: 1px solid var(--border); }
 .cart-drawer__header { display: flex; align-items: center; justify-content: space-between; padding: 24px 28px; border-bottom: 1px solid var(--border); }
 .cart-drawer__header h2 { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; font-weight: 600; color: #fff; }
-.cart-drawer__count { color: var(--text-muted); font-weight: 400; }
+.cart-drawer__count { color: var(--text); font-weight: 400; }
 .cart-drawer__close { background: none; border: none; cursor: pointer; padding: 8px; color: #666; border-radius: 50%; display: flex; transition: all 0.2s; }
 .cart-drawer__close:hover { background: rgba(255,255,255,0.06); color: #fff; }
 .cart-drawer__empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px; gap: 8px; }

@@ -21,6 +21,20 @@
   --accent-light: #e2c98f;
 }
 
+:root.light {
+  --bg: #f0f0f3;
+  --bg-card: #fff;
+  --bg-elevated: #fff;
+  --bg-input: #fff;
+  --border: rgba(0,0,0,0.1);
+  --border-light: rgba(0,0,0,0.05);
+  --text: #111;
+  --text-muted: #555;
+  --text-dim: #888;
+  --accent: #c9a86c;
+  --accent-light: #e2c98f;
+}
+
 html { scroll-behavior: smooth; }
 
 body { margin: 0; color: var(--text); background: var(--bg); line-height: 1.6; overflow-x: hidden; }
